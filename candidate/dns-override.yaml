@@ -1,0 +1,27 @@
+# Candidate FlClash/Mihomo DNS override (hybrid design from 05-profile-design.md)
+# Apply as a per-profile override in FlClash. Do NOT paste into the provider subscription.
+# Every key below is supported by the installed Mihomo core v1.19.34 (verified in 02).
+dns:
+  enable: true
+  ipv6: false                    # no global IPv6 on this network (verified)
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '+.home.arpa'
+    - '*.msftncsi.com'
+    - 'connectivity-check.ubuntu.com'
+  # bootstrap resolvers must be plain IPs, used to resolve DoH hostnames
+  default-nameserver: [ 1.1.1.1, 192.168.10.1 ]
+  # resolve proxy node hostnames DIRECTLY (breaks the resolve->proxy->resolve loop)
+  proxy-server-nameserver: [ 1.1.1.1 ]
+  # proxied names: Quad9 first (strongest retention posture), Cloudflare fallback
+  nameserver: [ 'https://dns.quad9.net/dns-query', 'https://cloudflare-dns.com/dns-query' ]
+  # DIRECT-routed names keep AdGuard Home (local filtering + DNSSEC)
+  direct-nameserver: [ 127.0.0.1 ]
+  nameserver-policy:
+    '+.lan': 192.168.10.1
+    '+.local': 192.168.10.1
+    '+.home.arpa': 192.168.10.1
+  respect-rules: true

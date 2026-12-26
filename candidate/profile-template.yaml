@@ -1,0 +1,49 @@
+# Profile structure template (proxy groups + rules) from 05-profile-design.md.
+# NOT a usable profile: real nodes must be filled in from an imported subscription.
+# Replace "<nodes>" placeholder lists with the actual node names after import.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+ipv6: false
+log-level: info
+external-controller: 127.0.0.1:9090
+# secret: <generated-loopback-secret>   # FlClash manages this; never expose
+
+tun:
+  enable: true
+  stack: gvisor            # conservative first; try 'system' only after verification
+  device: Meta
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: false      # true only after LAN reachability is verified under UFW
+  dns-hijack: [ 'any:53', 'tcp://any:53' ]
+
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies: [ Auto, Fallback, Direct ]   # + real node names after import
+  - name: Auto
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies: []            # fill with real node names after import
+  - name: Fallback
+    type: fallback
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    proxies: []            # fill with real node names after import
+  - name: Direct
+    type: select
+    proxies: [ DIRECT ]
+
+rules:
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,home.arpa,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - MATCH,Proxy           # default is PROXY, never DIRECT

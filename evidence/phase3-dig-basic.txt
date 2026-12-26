@@ -1,0 +1,19 @@
+=== 2026-12-09T08:22:37+03:00 resolver identity (CHAOS id.server) ===
+1.1.1.1        "ruh04" 
+1.0.0.1        "ruh04" 
+1.1.1.2        "ruh04" 
+1.1.1.3        "ruh04" 
+8.8.8.8        
+9.9.9.9        "res100.ruh" 
+127.0.0.1      ;; communications error to 127.0.0.1#53: timed out ;; no servers could be reached 
+192.168.10.1   
+
+=== latency: 6 uncached queries each (random label), Query time ms ===
+1.1.1.1        20 msec 19 msec 16 msec 15 msec 16 msec 15 msec 
+1.0.0.1        17 msec 18 msec 27 msec 17 msec 15 msec 19 msec 
+1.1.1.2        19 msec 23 msec 21 msec 19 msec 36 msec 21 msec 
+1.1.1.3        22 msec 21 msec 51 msec 33 msec 37 msec 21 msec 
+8.8.8.8        115 msec 133 msec 115 msec 118 msec 119 msec 119 msec 
+9.9.9.9        85 msec 121 msec 116 msec 83 msec 99 msec 88 msec 
+127.0.0.1      100 msec 562 msec 243 msec 90 msec 75 msec 251 msec 
+192.168.10.1   251 msec 18 msec 23 msec 25 msec 17 msec 25 msec 

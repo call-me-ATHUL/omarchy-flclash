@@ -1,0 +1,16 @@
+=== resolvectl query path ===
+example.com: 104.20.23.154
+             172.66.147.243
+             2606:4700:10::6814:179a
+             2606:4700:10::ac42:93f3
+
+-- Information acquired via protocol DNS in 76.7ms.
+
+Transactions                                 
+                       Current Transactions:    0
+                         Total Transactions: 1508
+                                             
+Cache                                        
+                         Current Cache Size:    0
+                                 Cache Hits:    0
+                               Cache Misses: 1494

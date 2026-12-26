@@ -1,0 +1,67 @@
+=== verification matrix: baseline @ 2026-12-09T08:52:29+03:00 ===
+
+--- interfaces / routes / TUN ---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s31f6        DOWN           
+wlp61s0          UP             192.168.10.234/24 fe80::7556:4bef:6aa:dea7/64 
+default via 192.168.10.1 dev wlp61s0 proto dhcp src 192.168.10.234 metric 600 
+192.168.10.0/24 dev wlp61s0 proto kernel scope link src 192.168.10.234 metric 600 
+fe80::/64 dev wlp61s0 proto kernel metric 1024 pref medium
+no TUN interface
+
+--- listeners (proxy ports / controller / DNS) ---
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:53         0.0.0.0:*   
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*   
+LISTEN 0      4096           [::1]:53            [::]:*   
+
+--- system proxy ---
+'none'
+
+--- DNS path ---
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+Current DNS Server: ::1
+       DNS Servers: 127.0.0.1 ::1
+
+Link 3 (wlp61s0)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+     Default Route: no
+
+Link 2 (enp0s31f6)
+
+--- resolver identity / correctness ---
+127.0.0.1    ;; communications error to 127.0.0.1#53: timed out ;; no servers could be reached 
+127.0.0.53   
+1.1.1.1      "ruh04" 
+9.9.9.9      "res100.ruh" 
+example.com via stub: 104.20.23.154 172.66.147.243 
+dnssec-failed.org via stub: (empty + SERVFAIL expected)
+doubleclick.net via stub: 0.0.0.0 (0.0.0.0 = AdGuard filter)
+
+--- encrypted DNS reachability ---
+DoT 1.1.1.1  104.20.23.154 172.66.147.243 
+DoT 9.9.9.9  104.20.23.154 172.66.147.243 
+DoH cloudflare-dns.com   104.20.23.154 172.66.147.243 
+DoH dns.quad9.net        104.20.23.154 172.66.147.243 
+
+--- exit identity (direct vs proxied; compare before/after) ---
+ip=46.152.127.122
+colo=RUH
+warp=off
+
+--- IPv6 reachability ---
+;; UDP setup with 2620:fe::fe#53(2620:fe::fe) for example.com failed: network unreachable.
+;; no servers could be reached
+
+--- FlClash processes ---
+17610 /usr/lib/flclash/FlClash
+56109 /usr/lib/flclash/FlClashHelperService
+56142 /usr/lib/flclash/FlClashCore /tmp/FlClashSocket_3464.sock
+
+=== done: /home/athul/Projects/omarchy-flclash/evidence/verify-baseline-20261209-085229.txt ===
